@@ -3,7 +3,15 @@ cmake_minimum_required(VERSION 3.20)
 set(PROJECT_NAME FluidSimulation)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-project(${PROJECT_NAME})
+project(${PROJECT_NAME} LANGUAGES C CXX CUDA)
+
+if(NOT DEFINED CUDA_SM)
+  set(CUDA_SM "120")
+endif()
+
+message("Compiling CUDA with sm = ${CUDA_SM}")
+
+find_package(CUDAToolkit REQUIRED)
 
 set(CMAKE_CXX_STANDARD 23)
 

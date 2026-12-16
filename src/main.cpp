@@ -1,7 +1,7 @@
-#include <glad.h>
 #include <GLFW/glfw3.h>
 #include <bits/stdc++.h>
 #include <chrono>
+#include <glad.h>
 #include <glm/glm.hpp>
 #include <glm/vec3.hpp>
 #include <iostream>
@@ -10,9 +10,15 @@
 
 #include <Common.hpp>
 #include <FluidGrid.hpp>
-#include <SimSettings.hpp>
 #include <Renderer/GridRenderer.hpp>
 #include <Renderer/Shader.hpp>
+#include <SimSettings.hpp>
+
+// CUDA standard includes
+#include <cuda_gl_interop.h>
+#include <cuda_runtime.h>
+
+extern "C" void helloCUDA();
 
 using std::printf;
 
@@ -62,8 +68,8 @@ void processInput(GLFWwindow *window, bool *simulating) {
 
 glm::mat4 proj = glm::ortho(Origin[0], (float)L[1], Origin[1], (float)L[0]);
 
-
 int main(int argc, char *argv[]) {
+  helloCUDA();
   SimType sim = SimType::Tunnel;
   if (argc > 1) {
     std::string arg{argv[1]};
@@ -103,7 +109,8 @@ int main(int argc, char *argv[]) {
   glViewport(0, 0, WINDOW_WIDTH, WINDOW_HEIGHT);
   glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
-  std::unique_ptr<Shader> shader = std::make_unique<Shader>("shaders/vertexShader.glsl", "shaders/fragmentShader.glsl");
+  std::unique_ptr<Shader> shader = std::make_unique<Shader>(
+      "shaders/vertexShader.glsl", "shaders/fragmentShader.glsl");
 
   FluidGrid simulation(D[0], 1.9, N[0], N[1]);
   GridRenderer renderer(simulation);
