@@ -23,6 +23,8 @@ constexpr std::array<unsigned int, NDIM> L = {
   WINDOW_HEIGHT / N_REAL[1]
 };
 
+constexpr int BLOCK_X = 16;
+constexpr int BLOCK_Y = 16;
 
 /* Size of each voxel */
 constexpr auto D = [] {
